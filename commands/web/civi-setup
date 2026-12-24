@@ -24,9 +24,9 @@ if [ -n "$files" ] && [ ! -f "$DDEV_DOCROOT/civicrm.standalone.php" ]; then
   exit 1
 fi
 
-# Install the dev tools, then the extension's own dependencies.
+# Install the dev tools, then the extension's own dependencies (if missing).
 composer install --working-dir=.ddev/civicrm --no-interaction
-if [ -f composer.json ]; then
+if [ -f composer.json ] && [ ! -f vendor/autoload.php ]; then
   composer install --no-interaction
 fi
 
