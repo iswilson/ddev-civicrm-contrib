@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
+## Description: Run this extension's PHPUnit tests
+## Usage: phpunit [args]
+## Example: ddev phpunit\nddev phpunit --filter MyTest\nddev phpunit --group headless
+## ExecRaw: true
+
+set -euo pipefail
+
+cd "$DDEV_APPROOT"
+
+if [ ! -f "$DDEV_DOCROOT/private/civicrm.settings.php" ]; then
+  echo "Aborting, CiviCRM isn't installed. Run: ddev civi-setup" >&2
+  exit 1
+fi
+
+# Clone database (db => test) if test database missing/incomplete.
+healthcheck=$(mysql -N -e "SELECT 1 FROM civicrm_domain, civicrm_worldregion LIMIT 1" test 2>/dev/null || true)
+if [ -z "$healthcheck" ]; then
+  echo "Preparing the test database..."
+  mysql -e "DROP DATABASE IF EXISTS test; CREATE DATABASE test;"
+  mysqldump --routines db | mysql test
+fi
+
+# Download sample data for headless tests (not part of CiviCRM releases).
+version=$(grep -oP '<version_no>\K[^<]+' "$DDEV_DOCROOT/core/xml/version.xml")
+for file in test_data.mysql test_data_second_domain.mysql; do
+  if [ ! -f "$DDEV_DOCROOT/core/sql/$file" ]; then
+    curl -fsSL --remove-on-error \
+      "https://raw.githubusercontent.com/civicrm/civicrm-core/$version/sql/$file" \
+      -o "$DDEV_DOCROOT/core/sql/$file"
+  fi
+done
+
+# Configure cv to use test database.
+export CV_CONFIG=/tmp/cv-test.json
+cat > "$CV_CONFIG" << EOF
+{"sites": {"$CIVICRM_SETTINGS": {"TEST_DB_DSN": "mysql://root:root@db:3306/test?new_link=true"}}}
+EOF
+
+# Ensure cv is in path for tests.
+export PATH="$DDEV_APPROOT/.ddev/civicrm/vendor/bin:$PATH"
+exec phpunit "$@"

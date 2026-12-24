@@ -32,6 +32,7 @@ ddev cv ext:enable <extension-name>
 | `ddev civi-symlink` | Symlink this extension into the CiviCRM site |
 | `ddev civix` | Run [civix], the CiviCRM extension CLI|
 | `ddev cv` | Run [cv], the CiviCRM CLI utility |
+| `ddev phpunit` | Run this extension's [PHPUnit] tests |
 
 ## Notes
 
@@ -77,3 +78,4 @@ Inspired by [ddev-drupal-contrib]
 [ddev-drupal-contrib]: https://github.com/ddev/ddev-drupal-contrib
 [civix]: https://github.com/totten/civix
 [cv]: https://github.com/civicrm/cv
+[PHPUnit]: https://phpunit.de
