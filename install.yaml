@@ -3,6 +3,7 @@ name: civicrm-contrib
 project_files:
   - commands/web/civi-setup
   - commands/web/civi-symlink
+  - commands/web/civix
   - commands/web/cv
   - civicrm/composer.json
   - civicrm/.gitignore

@@ -30,6 +30,7 @@ ddev cv ext:enable <extension-name>
 | `ddev civi-setup` | Install CiviCRM Standalone + devtools + symlink the extension |
 | `ddev civi-setup --reinstall` | Delete the docroot and databases (db, test), then install again |
 | `ddev civi-symlink` | Symlink this extension into the CiviCRM site |
+| `ddev civix` | Run [civix], the CiviCRM extension CLI|
 | `ddev cv` | Run [cv], the CiviCRM CLI utility |
 
 ## Notes
@@ -48,6 +49,23 @@ ddev cv ext:enable <extension-name>
   ```bash
   ddev exec composer update --working-dir=.ddev/civicrm
   ```
+- Start a new extension:
+  ```bash
+  # Set up project folder.
+  git init my_extension && cd my_extension
+  ddev config --project-type=php --docroot=web
+  ddev add-on get iswilson/ddev-civicrm-contrib
+  ddev restart
+  ddev civi-setup
+
+  # Generate extension skeleton with civix.
+  ddev civix generate:module my_extension --author="Your Name" --email="you@example.com" --enable=no
+  cp -r my_extension/. . && rm -r my_extension
+
+  # Symlink and enable it.
+  ddev civi-symlink
+  ddev cv ext:enable my_extension
+  ```
 
 ## Credits
 
@@ -57,4 +75,5 @@ Inspired by [ddev-drupal-contrib]
 
 [DDEV]: https://ddev.com
 [ddev-drupal-contrib]: https://github.com/ddev/ddev-drupal-contrib
+[civix]: https://github.com/totten/civix
 [cv]: https://github.com/civicrm/cv

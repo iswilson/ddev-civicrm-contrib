@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
+## Description: Run civix, the CiviCRM extension CLI
+## Usage: civix [args]
+## Example: ddev civix generate:page MyPage civicrm/my-page\nddev civix generate:upgrader\nddev civix generate:entity MyEntity
+## ExecRaw: true
+
+cd "$DDEV_APPROOT" || exit 1
+exec .ddev/civicrm/vendor/bin/civix "$@"
