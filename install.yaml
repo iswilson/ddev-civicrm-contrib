@@ -1,0 +1,14 @@
+name: civicrm-contrib
+
+project_files:
+  - commands/web/civi-setup
+  - commands/web/civi-symlink
+  - commands/web/cv
+  - civicrm/composer.json
+  - civicrm/.gitignore
+  - config.civicrm-contrib.yaml
+
+ddev_version_constraint: '>= v1.24.10'
+
+removal_actions:
+  - rm -rf "${DDEV_APPROOT}/.ddev/civicrm"

@@ -1,0 +1,4 @@
+#ddev-generated
+web_environment:
+  # Tells CV where site is installed.
+  - CIVICRM_SETTINGS=/var/www/html/${DDEV_DOCROOT}/civicrm.standalone.php

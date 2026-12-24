@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
+## Description: Install the dev tools and CiviCRM Standalone, then symlink this extension
+## Usage: civi-setup [--reinstall]
+## Example: ddev civi-setup\nddev civi-setup --reinstall
+## Flags: [{"Name":"reinstall","Usage":"Delete the docroot and databases (db, test), then reinstall"}]
+
+set -euo pipefail
+
+cd "$DDEV_APPROOT"
+
+if [ -z "${DDEV_DOCROOT:-}" ]; then
+  echo "Aborting, docroot not set. Run: ddev config --docroot=web && ddev restart" >&2
+  exit 1
+fi
+
+# Don't delete or unpack over anything that isn't CiviCRM Standalone.
+mkdir -p "$DDEV_DOCROOT"
+files=$(ls -A "$DDEV_DOCROOT")
+if [ -n "$files" ] && [ ! -f "$DDEV_DOCROOT/civicrm.standalone.php" ]; then
+  echo "Aborting, $DDEV_DOCROOT/ has files in it, but not CiviCRM Standalone." >&2
+  exit 1
+fi
+
+# Install the dev tools, then the extension's own dependencies.
+composer install --working-dir=.ddev/civicrm --no-interaction
+if [ -f composer.json ]; then
+  composer install --no-interaction
+fi
+
+# Download CiviCRM Standalone before wiping (in case the download fails).
+if [ "${1:-}" = "--reinstall" ] || [ ! -f "$DDEV_DOCROOT/civicrm.standalone.php" ]; then
+  case "${CIVICRM_VERSION:-STABLE}" in
+    STABLE) release="latest/civicrm-STABLE" ;;
+    *) release="civicrm-$CIVICRM_VERSION" ;;
+  esac
+  curl -fsSL "https://download.civicrm.org/$release-standalone.tar.gz" -o /tmp/civicrm.tar.gz
+
+  if [ "${1:-}" = "--reinstall" ]; then
+    rm -rf "$DDEV_DOCROOT"
+    mysql -e "DROP DATABASE IF EXISTS db; DROP DATABASE IF EXISTS test; CREATE DATABASE db;"
+  fi
+
+  mkdir -p "$DDEV_DOCROOT"
+  tar xzf /tmp/civicrm.tar.gz --strip-components=1 -C "$DDEV_DOCROOT"
+  echo '*' > "$DDEV_DOCROOT/.gitignore"
+fi
+
+# Install CiviCRM.
+if [ ! -f "$DDEV_DOCROOT/private/civicrm.settings.php" ]; then
+  .ddev/commands/web/cv core:install \
+    --url="$DDEV_PRIMARY_URL" \
+    --db="mysql://db:db@db:3306/db"
+  .ddev/commands/web/cv setting:set debug_enabled=1
+fi
+
+# A brand new project has no extension to link yet.
+if [ -f info.xml ]; then
+  .ddev/commands/web/civi-symlink
+fi
+
+echo
+echo "Log in (expires in 5 minutes):"
+.ddev/commands/web/cv url civicrm/dashboard --login --user=admin --out=list

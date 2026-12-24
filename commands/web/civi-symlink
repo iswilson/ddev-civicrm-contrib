@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
+## Description: Symlink this extension into the CiviCRM site
+## Usage: civi-symlink
+## Example: ddev civi-symlink
+
+set -euo pipefail
+shopt -s extglob
+
+cd "$DDEV_APPROOT"
+
+if [ ! -f info.xml ]; then
+  echo "Aborting, no info.xml found, so there's no extension to link." >&2
+  exit 1
+fi
+
+docroot="${DDEV_DOCROOT#./}"  # Drop leading ./
+ext="$docroot/ext/$DDEV_PROJECT"
+
+# Clear stale links.
+mkdir -p "$ext"
+find "$ext" -maxdepth 1 -type l -delete
+
+# Link everything except: docroot (avoids loop), node_modules.
+ln -sr !("${docroot%%/*}"|node_modules) "$ext/"
+
+echo "Linked into $ext"

@@ -1,0 +1,60 @@
+[![add-on registry](https://img.shields.io/badge/DDEV-Add--on_Registry-blue)](https://addons.ddev.com)
+[![tests](https://github.com/iswilson/ddev-civicrm-contrib/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/iswilson/ddev-civicrm-contrib/actions/workflows/tests.yml?query=branch%3Amain)
+[![last commit](https://img.shields.io/github/last-commit/iswilson/ddev-civicrm-contrib)](https://github.com/iswilson/ddev-civicrm-contrib/commits)
+[![release](https://img.shields.io/github/v/release/iswilson/ddev-civicrm-contrib)](https://github.com/iswilson/ddev-civicrm-contrib/releases/latest)
+
+# DDEV CiviCRM Contrib
+
+## Overview
+
+[DDEV] add-on for developing a CiviCRM extension on its own, without setting up a site first.
+
+Installs CiviCRM Standalone into your extension's repo and symlinks the extension into it.
+
+## Installation
+
+From your extension's root folder:
+
+```bash
+ddev config --project-type=php --docroot=web
+ddev add-on get iswilson/ddev-civicrm-contrib
+ddev restart
+ddev civi-setup  # Prints a login link at the end.
+ddev cv ext:enable <extension-name>
+```
+
+## Commands
+
+| Command | Description |
+| - | - |
+| `ddev civi-setup` | Install CiviCRM Standalone + devtools + symlink the extension |
+| `ddev civi-setup --reinstall` | Delete the docroot and databases (db, test), then install again |
+| `ddev civi-symlink` | Symlink this extension into the CiviCRM site |
+| `ddev cv` | Run [cv], the CiviCRM CLI utility |
+
+## Notes
+
+- The initial login link will expire after 5 minutes. Get a new one with:
+  ```bash
+  ddev cv url civicrm/dashboard -LU admin --out=list
+  ```
+- Change the CiviCRM version using this environment variable (defaults to stable):
+  ```bash
+  ddev config --web-environment-add="CIVICRM_VERSION=6.21.3"
+  ddev restart
+  ddev civi-setup --reinstall
+  ```
+- Update dev tools:
+  ```bash
+  ddev exec composer update --working-dir=.ddev/civicrm
+  ```
+
+## Credits
+
+**Contributed and maintained by [@iswilson](https://github.com/iswilson)**
+
+Inspired by [ddev-drupal-contrib]
+
+[DDEV]: https://ddev.com
+[ddev-drupal-contrib]: https://github.com/ddev/ddev-drupal-contrib
+[cv]: https://github.com/civicrm/cv

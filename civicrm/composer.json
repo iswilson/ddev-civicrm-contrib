@@ -1,0 +1,11 @@
+{
+    "description": "#ddev-generated CiviCRM dev tools, installed by ddev civi-setup",
+    "require": {
+        "civicrm/cli-tools": "*"
+    },
+    "config": {
+        "allow-plugins": {
+            "civicrm/composer-downloads-plugin": true
+        }
+    }
+}
