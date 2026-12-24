@@ -8,4 +8,4 @@
 ## ExecRaw: true
 
 cd "$DDEV_APPROOT" || exit 1
-exec .ddev/civicrm/vendor/bin/civix "$@"
+exec "$DDEV_APPROOT/.ddev/civicrm/vendor/bin/civix" "$@"

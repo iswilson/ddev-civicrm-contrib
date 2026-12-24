@@ -7,5 +7,5 @@
 ## Example: ddev cv api4 Contact.get +s id,display_name +l 10\nddev cv url civicrm/dashboard -LU admin\nddev cv ext:list -L
 ## ExecRaw: true
 
-cd "$DDEV_APPROOT/$DDEV_DOCROOT" || exit 1
+cd "$DDEV_APPROOT" || exit 1
 exec "$DDEV_APPROOT/.ddev/civicrm/vendor/bin/cv" "$@"

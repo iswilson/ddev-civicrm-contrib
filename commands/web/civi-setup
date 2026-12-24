@@ -51,6 +51,7 @@ fi
 # Install CiviCRM.
 if [ ! -f "$DDEV_DOCROOT/private/civicrm.settings.php" ]; then
   .ddev/commands/web/cv core:install \
+    --cwd="$DDEV_DOCROOT" \
     --url="$DDEV_PRIMARY_URL" \
     --db="mysql://db:db@db:3306/db"
   .ddev/commands/web/cv setting:set debug_enabled=1
