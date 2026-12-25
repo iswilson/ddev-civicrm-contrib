@@ -24,15 +24,17 @@ if [ -z "$healthcheck" ]; then
   mysqldump --routines db | mysql test
 fi
 
-# Download sample data for headless tests (not part of CiviCRM releases).
-version=$(grep -oP '<version_no>\K[^<]+' "$DDEV_DOCROOT/core/xml/version.xml")
-for file in test_data.mysql test_data_second_domain.mysql; do
-  if [ ! -f "$DDEV_DOCROOT/core/sql/$file" ]; then
-    curl -fsSL --remove-on-error \
-      "https://raw.githubusercontent.com/civicrm/civicrm-core/$version/sql/$file" \
-      -o "$DDEV_DOCROOT/core/sql/$file"
-  fi
-done
+# Download sample data and core's test classes (not part of CiviCRM releases).
+if [ ! -d "$DDEV_DOCROOT/core/tests" ]; then
+  version=$(grep -oP '<version_no>\K[^<]+' "$DDEV_DOCROOT/core/xml/version.xml")
+  rm -rf /tmp/civicrm-core
+  git clone --quiet --depth=1 --filter=blob:none --no-checkout --branch="$version" \
+    https://github.com/civicrm/civicrm-core.git /tmp/civicrm-core
+  git -C /tmp/civicrm-core sparse-checkout set --no-cone \
+    "/sql/test_data*" /tests/phpunit/CiviTest /tests/fixtures /tests/templates
+  git -c promisor.quiet=true -C /tmp/civicrm-core checkout --quiet
+  cp -R /tmp/civicrm-core/{sql,tests} "$DDEV_DOCROOT/core/"
+fi
 
 # Configure cv to use test database.
 export CV_CONFIG=/tmp/cv-test.json
