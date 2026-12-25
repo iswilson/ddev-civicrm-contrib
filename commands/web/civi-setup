@@ -30,6 +30,17 @@ if [ -f composer.json ] && [ ! -f vendor/autoload.php ]; then
   composer install --no-interaction
 fi
 
+# Install civilint from buildkit.
+buildkit_ref="453c63681aba3156e37c689825a8ec015af03bc1"
+buildkit_dir=".ddev/civicrm/buildkit"
+git init --quiet "$buildkit_dir"
+git -C "$buildkit_dir" fetch --quiet --depth=1 --filter=blob:none \
+  https://github.com/civicrm/civicrm-buildkit.git "$buildkit_ref"
+git -C "$buildkit_dir" sparse-checkout set --no-cone /tools/civilint/
+git -c promisor.quiet=true -C "$buildkit_dir" checkout --quiet FETCH_HEAD
+composer install --working-dir="$buildkit_dir/tools/civilint" --quiet
+npm ci --prefix "$buildkit_dir/tools/civilint" --no-audit --no-fund --loglevel=error
+
 # Download CiviCRM Standalone before wiping (in case the download fails).
 if [ "${1:-}" = "--reinstall" ] || [ ! -f "$DDEV_DOCROOT/civicrm.standalone.php" ]; then
   # Default version to stable.
