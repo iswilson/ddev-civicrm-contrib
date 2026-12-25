@@ -48,6 +48,12 @@ if [ "${1:-}" = "--reinstall" ] || [ ! -f "$DDEV_DOCROOT/civicrm.standalone.php"
   echo '*' > "$DDEV_DOCROOT/.gitignore"
 fi
 
+# Ensure a reinstall if database is empty (e.g. someone ran ddev delete).
+tables=$(mysql -N -e "SHOW TABLES" db)
+if [ -z "$tables" ]; then
+  rm -f "$DDEV_DOCROOT/private/civicrm.settings.php"
+fi
+
 # Install CiviCRM.
 if [ ! -f "$DDEV_DOCROOT/private/civicrm.settings.php" ]; then
   .ddev/commands/web/cv core:install \
