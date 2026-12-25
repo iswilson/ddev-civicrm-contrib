@@ -17,7 +17,8 @@ if [ ! -f info.xml ]; then
 fi
 
 docroot="${DDEV_DOCROOT#./}"  # Drop leading ./
-ext="$docroot/ext/$DDEV_PROJECT"
+key=$(grep -oP '<extension[^>]*key="\K[^"]+' info.xml)
+ext="$docroot/ext/$key"
 
 # Clear stale links.
 mkdir -p "$ext"
