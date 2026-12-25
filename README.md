@@ -32,7 +32,9 @@ ddev cv ext:enable <extension-name>
 | `ddev civi-symlink` | Symlink this extension into the CiviCRM site |
 | `ddev civilint` | Check the style of uncommitted changes with [civilint] |
 | `ddev civilint --fix` | Fix style problems (that can be fixed) automatically |
+| `ddev civistrings` | Run [civistrings], the string extractor for CiviCRM extensions |
 | `ddev civix` | Run [civix], the CiviCRM extension CLI |
+| `ddev coworker` | Run [coworker] to execute CiviCRM background jobs |
 | `ddev cv` | Run [cv], the CiviCRM CLI utility |
 | `ddev phpunit` | Run this extension's [PHPUnit] tests |
 
@@ -84,6 +86,14 @@ git ls-files | grep -Ev '^(vendor|node_modules)/' | ddev civilint -
 
 If your extension has JavaScript, add a `.jshintrc` containing `{"esversion": 11}`.
 
+### civistrings
+
+Scan the extension for translatable strings:
+```bash
+mkdir -p l10n
+git ls-files | ddev civistrings -N -o l10n/my_extension.pot -
+```
+
 ## Credits
 
 **Contributed and maintained by [@iswilson](https://github.com/iswilson)**
@@ -93,6 +103,8 @@ Inspired by [ddev-drupal-contrib]
 [DDEV]: https://ddev.com
 [ddev-drupal-contrib]: https://github.com/ddev/ddev-drupal-contrib
 [civilint]: https://github.com/civicrm/civicrm-buildkit/tree/master/tools/civilint
+[civistrings]: https://github.com/civicrm/civistrings
 [civix]: https://github.com/totten/civix
+[coworker]: https://lab.civicrm.org/dev/coworker
 [cv]: https://github.com/civicrm/cv
 [PHPUnit]: https://phpunit.de

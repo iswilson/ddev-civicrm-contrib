@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
+## Description: Run coworker to execute CiviCRM background jobs
+## Usage: coworker [args]
+## Example: ddev coworker run
+## ExecRaw: true
+
+cd "$DDEV_APPROOT" || exit 1
+exec "$DDEV_APPROOT/.ddev/civicrm/vendor/bin/coworker" "$@"

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
+## Description: Run civistrings, the string extractor for CiviCRM extensions
+## Usage: civistrings [args]
+## Example: ddev civistrings --help\ngit ls-files | ddev civistrings -N -o my_extension.pot -
+## ExecRaw: true
+
+cd "$DDEV_APPROOT" || exit 1
+exec "$DDEV_APPROOT/.ddev/civicrm/vendor/bin/civistrings" "$@"

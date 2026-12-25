@@ -4,7 +4,9 @@ project_files:
   - commands/web/civi-setup
   - commands/web/civi-symlink
   - commands/web/civilint
+  - commands/web/civistrings
   - commands/web/civix
+  - commands/web/coworker
   - commands/web/cv
   - commands/web/phpunit
   - civicrm/composer.json
