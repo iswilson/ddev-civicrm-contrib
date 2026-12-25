@@ -30,43 +30,59 @@ ddev cv ext:enable <extension-name>
 | `ddev civi-setup` | Install CiviCRM Standalone + devtools + symlink the extension |
 | `ddev civi-setup --reinstall` | Delete the docroot and databases (db, test), then install again |
 | `ddev civi-symlink` | Symlink this extension into the CiviCRM site |
-| `ddev civix` | Run [civix], the CiviCRM extension CLI|
+| `ddev civilint` | Check the style of uncommitted changes with [civilint] |
+| `ddev civilint --fix` | Fix style problems (that can be fixed) automatically |
+| `ddev civix` | Run [civix], the CiviCRM extension CLI |
 | `ddev cv` | Run [cv], the CiviCRM CLI utility |
 | `ddev phpunit` | Run this extension's [PHPUnit] tests |
 
-## Notes
+## Usage
 
-- The initial login link will expire after 5 minutes. Get a new one with:
-  ```bash
-  ddev cv url civicrm/dashboard -LU admin --out=list
-  ```
-- Change the CiviCRM version using this environment variable (defaults to stable):
-  ```bash
-  ddev config --web-environment-add="CIVICRM_VERSION=6.21.3"
-  ddev restart
-  ddev civi-setup --reinstall
-  ```
-- Update dev tools:
-  ```bash
-  ddev exec composer update --working-dir=.ddev/civicrm
-  ```
-- Start a new extension:
-  ```bash
-  # Set up project folder.
-  git init my_extension && cd my_extension
-  ddev config --project-type=php --docroot=web
-  ddev add-on get iswilson/ddev-civicrm-contrib
-  ddev restart
-  ddev civi-setup
+### Start a new extension
+```bash
+# Set up project folder.
+git init my_extension && cd my_extension
+ddev config --project-type=php --docroot=web
+ddev add-on get iswilson/ddev-civicrm-contrib
+ddev restart
+ddev civi-setup
 
-  # Generate extension skeleton with civix.
-  ddev civix generate:module my_extension --author="Your Name" --email="you@example.com" --enable=no
-  cp -r my_extension/. . && rm -r my_extension
+# Generate extension skeleton with civix.
+ddev civix generate:module my_extension --author="Your Name" --email="you@example.com" --enable=no
+cp -r my_extension/. . && rm -r my_extension
 
-  # Symlink and enable it.
-  ddev civi-symlink
-  ddev cv ext:enable my_extension
-  ```
+# Symlink and enable it.
+ddev civi-symlink
+ddev cv ext:enable my_extension
+```
+
+### civi-setup
+
+The initial login link will expire after 5 minutes. Get a new one with:
+```bash
+ddev cv url civicrm/dashboard -LU admin --out=list
+```
+
+Change the CiviCRM version using this environment variable (defaults to stable):
+```bash
+ddev config --web-environment-add="CIVICRM_VERSION=6.21.3"
+ddev restart
+ddev civi-setup --reinstall
+```
+
+Update dev tools:
+```bash
+ddev exec composer update --working-dir=.ddev/civicrm
+```
+
+### civilint
+
+By default `civilint` only checks uncommitted changes. To check the whole extension:
+```bash
+git ls-files | grep -Ev '^(vendor|node_modules)/' | ddev civilint -
+```
+
+If your extension has JavaScript, add a `.jshintrc` containing `{"esversion": 11}`.
 
 ## Credits
 
@@ -76,6 +92,7 @@ Inspired by [ddev-drupal-contrib]
 
 [DDEV]: https://ddev.com
 [ddev-drupal-contrib]: https://github.com/ddev/ddev-drupal-contrib
+[civilint]: https://github.com/civicrm/civicrm-buildkit/tree/master/tools/civilint
 [civix]: https://github.com/totten/civix
 [cv]: https://github.com/civicrm/cv
 [PHPUnit]: https://phpunit.de

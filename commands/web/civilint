@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
+## Description: Check the style of uncommitted changes with civilint
+## Usage: civilint [--fix] [files]
+## Example: ddev civilint\nddev civilint --fix\nddev civilint some/file.php\ngit diff --name-only master | ddev civilint -
+## ExecRaw: true
+
+set -euo pipefail
+
+cd "$DDEV_APPROOT"
+
+# Buildkit commit to install civilint from.
+buildkit_ref="453c63681aba3156e37c689825a8ec015af03bc1"
+buildkit_dir=".ddev/civicrm/buildkit/$buildkit_ref"
+civilint_dir="$buildkit_dir/tools/civilint"
+
+# Install civilint if we don't have this commit yet.
+if [ ! -f "$civilint_dir/node_modules/.package-lock.json" ]; then
+  echo "Installing civilint..."
+  git init --quiet "$buildkit_dir"
+  git -C "$buildkit_dir" fetch --quiet --depth=1 --filter=blob:none \
+    https://github.com/civicrm/civicrm-buildkit.git "$buildkit_ref"
+  git -C "$buildkit_dir" sparse-checkout set --no-cone /tools/civilint/
+  git -C "$buildkit_dir" checkout --quiet FETCH_HEAD
+  composer install --working-dir="$civilint_dir" --quiet
+  npm ci --prefix "$civilint_dir" --no-fund --no-audit --loglevel=error
+fi
+
+# Strip paths to be relative to the extension.
+"$civilint_dir/bin/civilint" "$@" 2>&1 | sed -u "s#$DDEV_APPROOT/##g"
+
+# Output something if we got this far (otherwise civilint is quiet).
+echo "No coding-standard violations."

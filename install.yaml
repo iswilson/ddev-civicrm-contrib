@@ -3,6 +3,7 @@ name: civicrm-contrib
 project_files:
   - commands/web/civi-setup
   - commands/web/civi-symlink
+  - commands/web/civilint
   - commands/web/civix
   - commands/web/cv
   - commands/web/phpunit

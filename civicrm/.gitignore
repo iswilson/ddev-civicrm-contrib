@@ -1,3 +1,4 @@
 #ddev-generated
+/buildkit/
 /vendor/
 /composer.lock
