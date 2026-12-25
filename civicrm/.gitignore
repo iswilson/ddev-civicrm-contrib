@@ -1,4 +1,5 @@
 #ddev-generated
 /buildkit/
 /vendor/
+/*-standalone.tar.gz*
 /composer.lock

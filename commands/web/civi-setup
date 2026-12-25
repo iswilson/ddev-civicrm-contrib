@@ -32,19 +32,29 @@ fi
 
 # Download CiviCRM Standalone before wiping (in case the download fails).
 if [ "${1:-}" = "--reinstall" ] || [ ! -f "$DDEV_DOCROOT/civicrm.standalone.php" ]; then
+  # Default version to stable.
   case "${CIVICRM_VERSION:-STABLE}" in
     STABLE) release="latest/civicrm-STABLE" ;;
     *) release="civicrm-$CIVICRM_VERSION" ;;
   esac
-  curl -fsSL "https://download.civicrm.org/$release-standalone.tar.gz" -o /tmp/civicrm.tar.gz
 
+  # Keep a copy (downloaded again if newer exists).
+  tarball=".ddev/civicrm/civicrm-${CIVICRM_VERSION:-STABLE}-standalone.tar.gz"
+  curl -fsSL --remote-time --time-cond "$tarball" -o "$tarball.new" \
+    "https://download.civicrm.org/$release-standalone.tar.gz"
+  if [ -f "$tarball.new" ]; then
+    mv "$tarball.new" "$tarball"
+  fi
+
+  # Clear docroot and databases (db, test) if reinstalling.
   if [ "${1:-}" = "--reinstall" ]; then
     rm -rf "$DDEV_DOCROOT"
     mysql -e "DROP DATABASE IF EXISTS db; DROP DATABASE IF EXISTS test; CREATE DATABASE db;"
   fi
 
+  # Extract and keep out of git.
   mkdir -p "$DDEV_DOCROOT"
-  tar xzf /tmp/civicrm.tar.gz --strip-components=1 -C "$DDEV_DOCROOT"
+  tar xzf "$tarball" --strip-components=1 -C "$DDEV_DOCROOT"
   echo '*' > "$DDEV_DOCROOT/.gitignore"
 fi
 
