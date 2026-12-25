@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
+## Description: Check this extension for PHP compatibility problems
+## Usage: phpcompatibility [files]
+## Example: ddev phpcompatibility\nddev phpcompatibility some/file.php
+## ExecRaw: true
+
+set -euo pipefail
+
+cd "$DDEV_APPROOT"
+
+# PHP versions to check.
+phpcompat_versions="8.1-8.5"
+# Ignore these files/folders.
+ignore="$PWD/.ddev/*"
+ignore+=",$PWD/${DDEV_DOCROOT#./}/*"
+ignore+=",$PWD/node_modules/*"
+ignore+=",$PWD/vendor/*"
+
+# Check the whole extension, unless given specific files.
+.ddev/civicrm/buildkit/tools/civilint/bin/phpcs -q --standard=PHPCompatibility \
+  --runtime-set testVersion "$phpcompat_versions" --report=full \
+  --extensions=php --basepath=. --ignore="$ignore" "${@:-.}"
+
+echo "No compatibility problems across PHP $phpcompat_versions."

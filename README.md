@@ -36,6 +36,7 @@ ddev cv ext:enable <extension-name>
 | `ddev civix` | Run [civix], the CiviCRM extension CLI |
 | `ddev coworker` | Run [coworker] to execute CiviCRM background jobs |
 | `ddev cv` | Run [cv], the CiviCRM CLI utility |
+| `ddev phpcompatibility` | Check this extension for [PHPCompatibility] problems |
 | `ddev phpunit` | Run this extension's [PHPUnit] tests |
 
 ## Usage
@@ -107,4 +108,5 @@ Inspired by [ddev-drupal-contrib]
 [civix]: https://github.com/totten/civix
 [coworker]: https://lab.civicrm.org/dev/coworker
 [cv]: https://github.com/civicrm/cv
+[PHPCompatibility]: https://github.com/PHPCompatibility/PHPCompatibility
 [PHPUnit]: https://phpunit.de

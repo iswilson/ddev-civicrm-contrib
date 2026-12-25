@@ -8,6 +8,7 @@ project_files:
   - commands/web/civix
   - commands/web/coworker
   - commands/web/cv
+  - commands/web/phpcompatibility
   - commands/web/phpunit
   - civicrm/composer.json
   - civicrm/.gitignore
