@@ -40,6 +40,4 @@ cat > "$CV_CONFIG" << EOF
 {"sites": {"$CIVICRM_SETTINGS": {"TEST_DB_DSN": "mysql://root:root@db:3306/test?new_link=true"}}}
 EOF
 
-# Ensure cv is in path for tests.
-export PATH="$DDEV_APPROOT/.ddev/civicrm/vendor/bin:$PATH"
 exec phpunit "$@"

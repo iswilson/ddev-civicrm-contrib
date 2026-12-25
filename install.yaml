@@ -10,6 +10,7 @@ project_files:
   - civicrm/composer.json
   - civicrm/.gitignore
   - config.civicrm-contrib.yaml
+  - homeadditions/.bashrc.d/civicrm-contrib.sh
 
 ddev_version_constraint: '>= v1.24.10'
 
