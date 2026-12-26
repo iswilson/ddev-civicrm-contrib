@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
+## Description: Run PHPStan, the PHP static analysis tool
+## Usage: phpstan [flags] [files]
+## Example: ddev phpstan\nddev phpstan --level=5\nddev phpstan some/file.php
+## ExecRaw: true
+
+set -euo pipefail
+
+cd "$DDEV_APPROOT"
+
+exec .ddev/civicrm/vendor/bin/phpstan analyse --configuration=.ddev/civicrm/phpstan.neon "$@"

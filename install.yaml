@@ -9,9 +9,11 @@ project_files:
   - commands/web/coworker
   - commands/web/cv
   - commands/web/phpcompatibility
+  - commands/web/phpstan
   - commands/web/phpunit
-  - civicrm/composer.json
   - civicrm/.gitignore
+  - civicrm/composer.json
+  - civicrm/phpstan.neon
   - config.civicrm-contrib.yaml
   - homeadditions/.bashrc.d/civicrm-contrib.sh
 

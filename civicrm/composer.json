@@ -2,6 +2,7 @@
     "description": "#ddev-generated CiviCRM dev tools, installed by ddev civi-setup",
     "require": {
         "civicrm/cli-tools": "*",
+        "phpstan/phpstan": "^2",
         "phpunit/phpunit": "^9"
     },
     "config": {
