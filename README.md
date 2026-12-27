@@ -83,16 +83,16 @@ ddev restart
 ddev civi-setup --reinstall
 ```
 
+Update dev tools:
+```bash
+ddev exec composer update --working-dir=.ddev/civicrm
+```
+
 ### civi-symlink
 
 This should be run every time you add a new file or folder to the root of your extension folder:
 ```bash
 ddev civi-symlink
-```
-
-Update dev tools:
-```bash
-ddev exec composer update --working-dir=.ddev/civicrm
 ```
 
 ### civilint
