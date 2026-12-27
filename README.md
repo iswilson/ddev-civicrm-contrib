@@ -7,9 +7,11 @@
 
 ## Overview
 
-[DDEV] add-on for developing a CiviCRM extension on its own, without setting up a site first.
+[DDEV] add-on for developing a CiviCRM extension from its own repo (instead of nested inside a CiviCRM install).
 
-Installs CiviCRM Standalone into your extension's repo and symlinks the extension into it.
+Installs CiviCRM Standalone into your extension's repo (e.g. `web/`) and symlinks the extension into it (e.g. `web/ext/`).
+
+Provides DDEV commands for code quality + tests (including some of the same checks run by CiviCRM's CI), so you can fix issues before you push.
 
 ## Installation
 
@@ -29,7 +31,7 @@ ddev cv ext:enable <extension-name>
 | - | - |
 | `ddev civi-setup` | Install CiviCRM Standalone + devtools + symlink the extension |
 | `ddev civi-setup --reinstall` | Delete the docroot and databases (db, test), then install again |
-| `ddev civi-symlink` | Symlink this extension into the CiviCRM site |
+| `ddev civi-symlink` | Symlink this extension into the CiviCRM site (run again after adding files/folders to extension root) |
 | `ddev civilint` | Check the style of uncommitted changes with [civilint] |
 | `ddev civilint --fix` | Fix style problems (that can be fixed) automatically |
 | `ddev civistrings` | Run [civistrings], the string extractor for CiviCRM extensions |
@@ -41,6 +43,13 @@ ddev cv ext:enable <extension-name>
 | `ddev phpunit` | Run this extension's [PHPUnit] tests |
 
 ## Usage
+
+### Add extensions yours depends on
+
+Use `cv` to download and enable them:
+```bash
+ddev cv ext:download org.example.foobar
+```
 
 ### Start a new extension
 ```bash
@@ -72,6 +81,13 @@ Change the CiviCRM version using this environment variable (defaults to stable):
 ddev config --web-environment-add="CIVICRM_VERSION=6.21.3"
 ddev restart
 ddev civi-setup --reinstall
+```
+
+### civi-symlink
+
+This should be run every time you add a new file or folder to the root of your extension folder:
+```bash
+ddev civi-symlink
 ```
 
 Update dev tools:

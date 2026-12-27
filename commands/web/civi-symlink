@@ -2,7 +2,7 @@
 
 #ddev-generated
 ## Command provided by https://github.com/iswilson/ddev-civicrm-contrib
-## Description: Symlink this extension into the CiviCRM site
+## Description: Symlink this extension into the CiviCRM site (run again after adding files/folders to extension root)
 ## Usage: civi-symlink
 ## Example: ddev civi-symlink
 
