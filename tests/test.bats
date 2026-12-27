@@ -15,7 +15,6 @@
 setup() {
   set -eu -o pipefail
 
-  # Override this variable for your add-on:
   export GITHUB_REPO=iswilson/ddev-civicrm-contrib
 
   TEST_BREW_PREFIX="$(brew --prefix 2>/dev/null || true)"
@@ -35,22 +34,21 @@ setup() {
   cd "${TESTDIR}"
   run ddev config --project-name="${PROJNAME}" --project-tld=ddev.site
   assert_success
-  run ddev start -y
-  assert_success
 }
 
 health_checks() {
-  # Do something useful here that verifies the add-on
-
-  # You can check for specific information in headers:
-  # run curl -sfI https://${PROJNAME}.ddev.site
-  # assert_output --partial "HTTP/2 200"
-  # assert_output --partial "test_header"
-
-  # Or check if some command gives expected output:
-  DDEV_DEBUG=true run ddev launch
+  # Tests that DDEV loaded all the commands.
+  run ddev help
   assert_success
-  assert_output --partial "FULLURL https://${PROJNAME}.ddev.site"
+  for command in "$DIR"/commands/web/*; do
+    assert_line --regexp "^ +$(basename "$command") "
+  done
+
+  # Tests that this addon's environment variables were set.
+  run ddev exec printenv CIVICRM_SETTINGS PATH
+  assert_success
+  assert_output --partial "civicrm.standalone.php"
+  assert_output --partial ".ddev/civicrm/vendor/bin"
 }
 
 teardown() {
