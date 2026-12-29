@@ -7,7 +7,6 @@
 ## Example: ddev civi-symlink
 
 set -euo pipefail
-shopt -s extglob
 
 cd "$DDEV_APPROOT"
 
@@ -16,7 +15,7 @@ if [ ! -f info.xml ]; then
   exit 1
 fi
 
-docroot="${DDEV_DOCROOT#./}"  # Drop leading ./
+docroot="${DDEV_DOCROOT%/}"  # Drop trailing /
 key=$(grep -oP '<extension[^>]*key="\K[^"]+' info.xml)
 ext="$docroot/ext/$key"
 
@@ -24,7 +23,9 @@ ext="$docroot/ext/$key"
 mkdir -p "$ext"
 find "$ext" -maxdepth 1 -type l -delete
 
-# Link everything except: docroot (avoids loop), node_modules.
-ln -sr !("${docroot%%/*}"|node_modules) "$ext/"
+# Link everything except docroot (avoids loop). Use container path so IDEs
+# don't complain about finding duplicates of every class.
+ln -s "$DDEV_APPROOT"/* "$ext/"
+rm -f "$ext/$docroot"
 
 echo "Linked into $ext"
