@@ -6,6 +6,7 @@
 ## Usage: civilint [--fix] [files]
 ## Example: ddev civilint\nddev civilint --fix\nddev civilint some/file.php\ngit diff --name-only master | ddev civilint -
 ## ExecRaw: true
+## MutagenSync: true
 
 set -euo pipefail
 

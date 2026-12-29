@@ -6,6 +6,7 @@
 ## Usage: civistrings [args]
 ## Example: ddev civistrings --help\ngit ls-files | ddev civistrings -N -o my_extension.pot -
 ## ExecRaw: true
+## MutagenSync: true
 
 cd "$DDEV_APPROOT" || exit 1
 exec "$DDEV_APPROOT/.ddev/civicrm/vendor/bin/civistrings" "$@"

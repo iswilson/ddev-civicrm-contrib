@@ -5,6 +5,7 @@
 ## Description: Symlink this extension into the CiviCRM site (run again after adding files/folders to extension root)
 ## Usage: civi-symlink
 ## Example: ddev civi-symlink
+## MutagenSync: true
 
 set -euo pipefail
 

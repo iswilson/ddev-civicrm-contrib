@@ -6,6 +6,7 @@
 ## Usage: civix [args]
 ## Example: ddev civix generate:page MyPage civicrm/my-page\nddev civix generate:upgrader\nddev civix generate:entity MyEntity
 ## ExecRaw: true
+## MutagenSync: true
 
 cd "$DDEV_APPROOT" || exit 1
 exec "$DDEV_APPROOT/.ddev/civicrm/vendor/bin/civix" "$@"
