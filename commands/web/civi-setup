@@ -6,6 +6,7 @@
 ## Usage: civi-setup [--reinstall]
 ## Example: ddev civi-setup\nddev civi-setup --reinstall
 ## Flags: [{"Name":"reinstall","Usage":"Delete the docroot and databases (db, test), then reinstall"}]
+## ExecRaw: true
 ## MutagenSync: true
 
 set -euo pipefail
