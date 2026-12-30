@@ -25,6 +25,7 @@ setup_file() {
   # Reuse last downloads.
   cp -Rp ~/tmp/civicrm/. .ddev/civicrm/
   ddev civi-setup
+  rm -rf ~/tmp/civicrm/vendor
   cp -Rp .ddev/civicrm/vendor .ddev/civicrm/civicrm-*.tar.gz ~/tmp/civicrm/
 
   # Generate extension skeleton with civix.
